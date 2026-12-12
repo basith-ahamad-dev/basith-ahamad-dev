@@ -106,9 +106,6 @@ def build(days):
 
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
          f'aria-label="A car drifting across the contribution graph, {total} active days">',
-         f'<style>.s{{opacity:0;transform-box:fill-box;transform-origin:center;animation:s {LOOP}s linear infinite}}'
-         '@keyframes s{0%{opacity:0;transform:scale(.3)}.8%{opacity:.85;transform:scale(.8)}5%{opacity:.35;transform:scale(2)}'
-         '11%,100%{opacity:0;transform:scale(2.8)}}</style>',
          '<defs><radialGradient id="smoke"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset=".6" stop-color="#C9C6D2" stop-opacity=".35"/>'
          '<stop offset="1" stop-color="#C9C6D2" stop-opacity="0"/></radialGradient>'
          '<linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5BB2FF"/><stop offset=".5" stop-color="#2F6BE8"/><stop offset="1" stop-color="#1B3A9C"/></linearGradient>'
@@ -147,12 +144,21 @@ def build(days):
         o.append(f'<path d="{d}" fill="none" stroke="#000" stroke-opacity=".65" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 99999">'
                  + loop("stroke-dasharray", lens) + loop("stroke-dashoffset", offs) + "</path>")
 
-    # tyre smoke
+    # tyre smoke: same SMIL clock as the car, so a puff can never appear before the car gets there
     for i in range(0, SAMPLES, 3):
         for side in (1, -1):
             x, y = rear(states[i], side)
-            delay = i / SAMPLES * DRIVE * LOOP - LOOP
-            o.append(f'<circle class="s" cx="{n(x)}" cy="{n(y)}" r="{13 + (i % 4) * 2}" fill="url(#smoke)" style="animation-delay:{delay:.3f}s"/>')
+            t, r = i / SAMPLES * DRIVE, 13 + (i % 4) * 2
+            keys = ";".join(f"{v:.4f}" for v in (0, t, t + .008, t + .05, t + .11, 1))
+
+            def puff(attr, values):
+                return (f'<animate attributeName="{attr}" values="{";".join(map(n, values))}" '
+                        f'keyTimes="{keys}" dur="{LOOP}s" repeatCount="indefinite"/>')
+
+            fade = ";".join(("0", "0", ".85", ".35", "0", "0"))
+            o.append(f'<circle cx="{n(x)}" cy="{n(y)}" r="{n(r * .3)}" fill="url(#smoke)" opacity="0">'
+                     f'<animate attributeName="opacity" values="{fade}" keyTimes="{keys}" dur="{LOOP}s" repeatCount="indefinite"/>'
+                     + puff("r", [r * .3, r * .3, r * .8, r * 2, r * 2.8, r * 2.8]) + "</circle>")
 
     move = [f"{n(x)} {n(y)}" for x, y, _ in states]
     turn = [n(h) for _, _, h in states]
