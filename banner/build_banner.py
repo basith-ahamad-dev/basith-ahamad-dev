@@ -243,7 +243,7 @@ def chrome_svg(t, mode):
          f'<text x="{fx + 14}" y="{fy + 20}" font-size="12" font-weight="700" letter-spacing="1.5" fill="{t["chrome"]}">CHARACTER</text>',
          f'<text x="{fx + fw - 14}" y="{fy + 20}" font-size="11" fill="{t["dim"]}" text-anchor="end">{GW}x{GH} / 1-bit</text>',
          f'<rect x="{BW - 12 - 10}" y="0" width="0" height="0"/>',
-         f'<rect x="0.5" y="0.5" width="{BW - 1}" height="{BH - 1}" rx="12" fill="none" stroke="{t["border"]}"/>']
+         f'<rect x="1.5" y="1.5" width="{BW - 3}" height="{BH - 3}" rx="11" fill="none" stroke="{t["chrome"]}" stroke-width="3"/>']  # rose border
     return "\n".join(s)
 
 
