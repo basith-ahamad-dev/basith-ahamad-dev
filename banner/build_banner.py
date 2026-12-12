@@ -44,13 +44,13 @@ ROWS_C = [  # grid / contact
 ]
 HIGHLIGHT = {"Status"}  # values drawn in the accent colour
 
-THEMES = {
-    "dark": dict(win="#0A101F", bar="#0F172A", border="#1E2A44", text="#E2E8F0", dim="#64748B",
-                 portrait="#A78BFA", chrome="#22D3EE", accent="#10B981", logo="#22D3EE",
-                 panel="#0A101F", pilltext="#06202A", leader="#334155"),
-    "light": dict(win="#FFFFFF", bar="#EEF2F8", border="#CBD5E1", text="#0F172A", dim="#64748B",
-                  portrait="#7C3AED", chrome="#0891B2", accent="#059669", logo="#0891B2",
-                  panel="#F8FAFC", pilltext="#FFFFFF", leader="#CBD5E1"),
+THEMES = {  # sunset palette, matches build_scene.py
+    "dark": dict(win="#0D0A1F", bar="#1A1236", border="#33235C", text="#EDE9FE", dim="#7C739E",
+                 portrait="#FFB454", chrome="#FF4D9D", accent="#3EE6E0", logo="#3EE6E0",
+                 panel="#0D0A1F", pilltext="#1F0713", leader="#3D3163"),
+    "light": dict(win="#FFFBF7", bar="#FCEBF2", border="#EBC9DA", text="#1B1030", dim="#7A6C8F",
+                  portrait="#C02668", chrome="#C81E6E", accent="#0F766E", logo="#0F766E",
+                  panel="#FFF5F9", pilltext="#FFFFFF", leader="#E5CBDA"),
 }
 
 # ---------------------------------------------------------------- geometry
@@ -194,7 +194,7 @@ def anim_values(vals, marks, attr, kind=None, extra=""):
 def info_panel(t):
     x0, x1 = 492, 1148
     o = []
-    o.append(f'<text x="{x0}" y="76" font-size="13" font-weight="700" letter-spacing="1.5" fill="{t["chrome"]}">SYSTEM.INFO</text>')
+    o.append(f'<text x="{x0}" y="76" font-size="13" font-weight="700" letter-spacing="1.5" fill="{t["chrome"]}">PLAYER.STATS</text>')
     # live badge
     o.append(f'<rect x="{x1 - 62}" y="62" width="62" height="20" rx="10" fill="#EF4444" fill-opacity="0.16" stroke="#EF4444" stroke-opacity="0.7"/>')
     o.append(f'<circle cx="{x1 - 47}" cy="72" r="4" fill="#EF4444"><animate attributeName="opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite"/>'
@@ -240,7 +240,7 @@ def chrome_svg(t, mode):
          f'<circle cx="24" cy="20" r="6" fill="#FF5F57"/><circle cx="44" cy="20" r="6" fill="#FEBC2E"/><circle cx="64" cy="20" r="6" fill="#28C840"/>',
          f'<text x="{BW / 2}" y="25" font-size="13" fill="{t["dim"]}" text-anchor="middle" textLength="{len("profile.sh --live") * 7.8:.1f}" lengthAdjust="spacingAndGlyphs">profile.sh --live</text>',
          f'<rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" rx="8" fill="{t["panel"]}" stroke="{t["chrome"]}" stroke-opacity="0.55"/>',
-         f'<text x="{fx + 14}" y="{fy + 20}" font-size="12" font-weight="700" letter-spacing="1.5" fill="{t["chrome"]}">VISUAL.MAP</text>',
+         f'<text x="{fx + 14}" y="{fy + 20}" font-size="12" font-weight="700" letter-spacing="1.5" fill="{t["chrome"]}">CHARACTER</text>',
          f'<text x="{fx + fw - 14}" y="{fy + 20}" font-size="11" fill="{t["dim"]}" text-anchor="end">{GW}x{GH} / 1-bit</text>',
          f'<rect x="{BW - 12 - 10}" y="0" width="0" height="0"/>',
          f'<rect x="0.5" y="0.5" width="{BW - 1}" height="{BH - 1}" rx="12" fill="none" stroke="{t["border"]}"/>']

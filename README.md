@@ -1,5 +1,17 @@
 <div align="center">
 
+<img src="assets/hero-drift.svg" width="100%" alt="Basith Ahamad, Software Engineer. A sports car drifting figure eights in a sunset city." />
+
+</div>
+
+<img src="assets/sign-player.svg" width="100%" alt="01 - The Player: about me" />
+
+Software Engineer based in Sri Lanka 🇱🇰, focused on **full-stack development and AI/ML**: AI-powered apps, computer vision and workflow automation. Currently exploring generative AI, LLMs and agents.
+
+> Building software that is intelligent, scalable and useful.
+
+<div align="center">
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/basith-ahamad-dev/basith-ahamad-dev/main/assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/basith-ahamad-dev/basith-ahamad-dev/main/assets/banner-light.svg">
@@ -8,13 +20,7 @@
 
 </div>
 
-## About
-
-Software Engineer based in Sri Lanka 🇱🇰, focused on **full-stack development and AI/ML**: AI-powered apps, computer vision and workflow automation. Currently exploring generative AI, LLMs and agents.
-
-> Building software that is intelligent, scalable and useful.
-
-## Stack
+<img src="assets/sign-garage.svg" width="100%" alt="02 - The Garage: tech stack" />
 
 <div align="center">
 
@@ -36,51 +42,45 @@ Software Engineer based in Sri Lanka 🇱🇰, focused on **full-stack developme
 
 </div>
 
-## Projects
+<img src="assets/sign-missions.svg" width="100%" alt="03 - Missions: projects" />
 
 <div align="center">
 
-| Project | Description | Tech Stack |
-| :--- | :--- | :--- |
-| **[HERIT-EDGE](https://github.com/basith-ahamad-dev)** | AI-powered multi-vendor e-commerce platform with image-based visual product search | `PHP` • `FastAPI` • `Python` • `MobileNetV2` • `OpenCV` • `MySQL` |
-| **[DetectX](https://github.com/basith-ahamad-dev)** | Deep learning web app for plant disease detection across 38 crop disease classes with real-time remedies | `Python` • `TensorFlow` • `Flask` • `MobileNetV2` • `Tailwind CSS` |
-| **[TileViz](https://github.com/basith-ahamad-dev)** | Real-time interactive 3D showroom tile visualizer for interior and architectural spaces | `JavaScript` • `WebGL` • `CSS3` |
+<a href="https://github.com/basith-ahamad-dev"><img src="assets/mission-heritedge.svg" width="270" alt="HERIT-EDGE: AI-powered multi-vendor e-commerce platform with image-based visual product search. PHP, FastAPI, Python, MobileNetV2, OpenCV, MySQL" /></a>
+<a href="https://github.com/basith-ahamad-dev"><img src="assets/mission-detectx.svg" width="270" alt="DetectX: deep learning web app for plant disease detection across 38 crop disease classes with real-time remedies. Python, TensorFlow, Flask, MobileNetV2, Tailwind CSS" /></a>
+<a href="https://github.com/basith-ahamad-dev"><img src="assets/mission-tileviz.svg" width="270" alt="TileViz: real-time interactive 3D showroom tile visualizer for interior and architectural spaces. JavaScript, WebGL, CSS3" /></a>
 
 </div>
 
-## GitHub Activity
+<img src="assets/sign-stats.svg" width="100%" alt="04 - Street Stats: GitHub activity" />
 
 <div align="center">
 
-<img width="100%" src="https://streak-stats.demolab.com/?user=basith-ahamad-dev&hide_border=true&background=0A101F&stroke=22D3EE&ring=A78BFA&fire=10B981&currStreakLabel=22D3EE&sideLabels=94A3B8&currStreakNum=F8FAFC&sideNums=F8FAFC&dates=64748B&titleColor=22D3EE&card_width=1180" alt="streak" />
+<img width="100%" src="https://streak-stats.demolab.com/?user=basith-ahamad-dev&hide_border=true&background=0D0A1F&stroke=FF4D9D&ring=FF4D9D&fire=FFB454&currStreakLabel=3EE6E0&sideLabels=94A3B8&currStreakNum=F8FAFC&sideNums=F8FAFC&dates=64748B&titleColor=3EE6E0&card_width=1180" alt="streak" />
 
 <!-- stats + top-langs cards go here once the self-hosted instance is live -->
 
 <br/><br/>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/basith-ahamad-dev/basith-ahamad-dev/output/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/basith-ahamad-dev/basith-ahamad-dev/output/github-contribution-grid-snake.svg" />
-  <img alt="Snake eating my contributions" src="https://raw.githubusercontent.com/basith-ahamad-dev/basith-ahamad-dev/output/github-contribution-grid-snake.svg" width="100%" />
-</picture>
+<img src="https://raw.githubusercontent.com/basith-ahamad-dev/basith-ahamad-dev/output/contribution-drift.svg" width="100%" alt="A car drifting across my contribution graph" />
 
 </div>
 
-## Connect
+<img src="assets/sign-contacts.svg" width="100%" alt="05 - Contacts" />
 
 <div align="center">
 
-<a href="https://basith-ahamad.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-0A101F?style=for-the-badge&logo=googlechrome&logoColor=22D3EE&labelColor=0A101F" alt="Portfolio" /></a>
+<a href="https://basith-ahamad.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-0D0A1F?style=for-the-badge&logo=googlechrome&logoColor=FF4D9D&labelColor=0D0A1F" alt="Portfolio" /></a>
 &nbsp;&nbsp;
 <a href="https://www.linkedin.com/in/basith-ahamad-872195413"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 &nbsp;&nbsp;
-<a href="mailto:bashithahamed79@gmail.com"><img src="https://img.shields.io/badge/Email-0A101F?style=for-the-badge&logo=gmail&logoColor=10B981&labelColor=0A101F" alt="Email" /></a>
+<a href="mailto:bashithahamed79@gmail.com"><img src="https://img.shields.io/badge/Email-0D0A1F?style=for-the-badge&logo=gmail&logoColor=3EE6E0&labelColor=0D0A1F" alt="Email" /></a>
 &nbsp;&nbsp;
-<a href="https://wa.me/94762657472"><img src="https://img.shields.io/badge/WhatsApp-0A101F?style=for-the-badge&logo=whatsapp&logoColor=25D366&labelColor=0A101F" alt="WhatsApp" /></a>
+<a href="https://wa.me/94762657472"><img src="https://img.shields.io/badge/WhatsApp-0D0A1F?style=for-the-badge&logo=whatsapp&logoColor=25D366&labelColor=0D0A1F" alt="WhatsApp" /></a>
 
 </div>
 
----
+<br/>
 
 <div align="center">
 
@@ -88,6 +88,6 @@ Software Engineer based in Sri Lanka 🇱🇰, focused on **full-stack developme
 
 *"Transforming ideas into scalable code, elegant user experiences, and automated workflows."* 📜✨
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,6,30&height=160&section=footer&text=🙏%20THANKS%20FOR%20VISITING!%20✨&fontSize=32&fontColor=fff&animation=fadeIn&fontAlignY=38&desc=Let's%20build%20amazing%20things%20together!%20🚀&descSize=18&descAlignY=55"/>
+<img src="assets/footer-drive.svg" width="100%" alt="Thanks for visiting" />
 
 </div>
