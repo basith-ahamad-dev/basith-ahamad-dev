@@ -5,11 +5,13 @@
 Source of truth = this script (never hand-edit the SVGs).
 The car is a small 3D model, projected once per animation frame.
 """
+import base64
 import math
 import random
 from pathlib import Path
 
 ASSETS = Path(__file__).parent.parent / "assets"
+SHOTS = Path(__file__).parent / "data" / "wp"
 
 PINK, CYAN, AMBER, INK = "#FF4D9D", "#3EE6E0", "#FFB454", "#0D0A1F"
 HEAVY = "Impact,'Anton','Oswald','Arial Narrow Bold','Arial Black',sans-serif"
@@ -295,7 +297,7 @@ def hero():
     o.append('<g transform="skewX(-7) translate(16 0)">' + title(6, 6, PINK) + title(-3, -2, CYAN)
              + title(0, 0, "#FFFFFF", f'stroke="{INK}" stroke-width="2"') + "</g>")
     o.append(f'<rect x="48" y="146" width="436" height="30" fill="{INK}" fill-opacity=".85"/><rect x="48" y="146" width="5" height="30" fill="{AMBER}"/>')
-    o.append(text(66, 166, "SOFTWARE ENGINEER · FULL-STACK + AI/ML", 15, "#fff",
+    o.append(text(66, 166, "SOFTWARE ENGINEER · WORDPRESS DEVELOPER", 15, "#fff",
                   extra='textLength="402" lengthAdjust="spacingAndGlyphs" font-weight="700"'))
     o.append(text(50, 34, "▌SRI LANKA · FREE ROAM", 14, CYAN, extra='font-weight="700" letter-spacing="2"'))
 
@@ -379,6 +381,36 @@ def card(number, name, lines, tags, art, sky):
     return svg(360, 340, "".join(o), f"{name}: {' '.join(lines)}")
 
 
+# ---------------------------------------------------------------- WordPress site cards
+WP_SITES = [  # slug (screenshot in data/wp), title, caption
+    ('treeservicesbuffalo', 'Treeservices Buffalo NY', 'Tree service company'),
+    ('buffalotreeteam', 'The Buffalo Tree Team', 'Tree service, gallery + quote form'),
+    ('kdtoolrental', 'KD Tool Rental', 'Equipment rental + quote form'),
+    ('rochesterfencing', 'Rochester Fencing', 'Fence installation and repair'),
+    ('kdnursery', 'KD Nursery', 'Nursery and landscape supply'),
+    ('stumpgrinding', 'Stump Grinding Albany NY', 'Stump grinding and tree care'),
+    ('primelandscapers', 'Prime Landscapers', 'Landscaping and snow removal'),
+    ('bostontree', 'Boston NY Tree Service', 'Photo-upload estimate form'),
+    ('fenceontario', 'Fence Ontario', 'Fence, deck and railing contractor'),
+    ('amera', 'Amera', 'Watch brand business website'),
+    ('doormenrealty', 'Doormen Realty', 'Real estate agency, Buffalo NY'),
+    ('freightways', 'Freightways PNG', 'Freight forwarding + quote form'),
+]
+
+
+def site_card(slug, title, caption):
+    shot = base64.b64encode((SHOTS / f"{slug}.jpg").read_bytes()).decode()
+    body = ('<defs><clipPath id="c"><rect width="360" height="300" rx="14"/></clipPath></defs><g clip-path="url(#c)">'
+            f'<rect width="360" height="300" fill="{INK}"/>'
+            f'<image width="360" height="225" href="data:image/jpeg;base64,{shot}"/>'
+            f'<rect y="225" width="360" height="4" fill="{PINK}"/>'
+            + text(18, 259, title.upper(), 22, "#fff", HEAVY, 'letter-spacing="1"')
+            + text(18, 283, caption, 12, CYAN)
+            + text(342, 283, "VISIT ↗", 12, AMBER, extra='text-anchor="end" font-weight="700"')
+            + '</g>')
+    return svg(360, 300, body, f"{title}: {caption}")
+
+
 # ---------------------------------------------------------------- footer
 def footer():
     fw, fh = 1180, 210
@@ -403,9 +435,10 @@ def main():
         "hero-drift.svg": hero(),
         "sign-player.svg": sign("01", "THE PLAYER", "about me"),
         "sign-garage.svg": sign("02", "THE GARAGE", "tools under the hood"),
-        "sign-missions.svg": sign("03", "MISSIONS", "things I have built"),
-        "sign-stats.svg": sign("04", "STREET STATS", "contributions and streak"),
-        "sign-contacts.svg": sign("05", "CONTACTS", "give me a call"),
+        "sign-wordpress.svg": sign("03", "WORDPRESS SITES", "built for real businesses"),
+        "sign-missions.svg": sign("04", "MISSIONS", "things I have built"),
+        "sign-stats.svg": sign("05", "STREET STATS", "contributions and streak"),
+        "sign-contacts.svg": sign("06", "CONTACTS", "give me a call"),
         "mission-heritedge.svg": card("01", "HERIT-EDGE", ["AI-powered multi-vendor e-commerce", "platform with image-based visual", "product search."],
                                       ["PHP", "FastAPI", "MobileNetV2", "MySQL"], "herit", "#8E2A74"),
         "mission-detectx.svg": card("02", "DETECTX", ["Deep learning web app detecting 38", "crop disease classes, with real-time", "remedies."],
@@ -414,6 +447,7 @@ def main():
                                     ["JavaScript", "WebGL", "CSS3"], "tile", "#9C4A3C"),
         "footer-drive.svg": footer(),
     }
+    files.update({f"wp-{s}.svg": site_card(s, t, c) for s, t, c in WP_SITES})
     for name, content in files.items():
         (ASSETS / name).write_text(content, encoding="utf-8")
         print(f"{name}: {len(content.encode()) / 1024:.0f} KB")
