@@ -1,0 +1,3 @@
+# keep git from diffing or converting binary banner data
+*.npy binary
+*.png binary
